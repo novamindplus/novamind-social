@@ -1,0 +1,110 @@
+/* NovaMind Social: sitio público (identidad NovaMind: tecnología premium oscura). */
+:root {
+  --fondo: #0b1220;
+  --fondo-2: #0e1830;
+  --superficie: #142b4f;
+  --azul: #00a8ff;
+  --dorado: #f5b841;
+  --texto: #e5e7eb;
+  --tenue: #9aa4b2;
+  --borde: rgba(229, 231, 235, 0.12);
+  --titulo: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --cuerpo: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ancho: 880px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(0, 168, 255, 0.14), transparent 60%),
+    radial-gradient(700px 400px at -10% 10%, rgba(245, 184, 65, 0.07), transparent 60%),
+    var(--fondo);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--azul); text-underline-offset: 3px; }
+a:hover { color: #5cc8ff; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--dorado); outline-offset: 3px; border-radius: 4px; }
+
+.contenedor { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
+
+/* Cabecera */
+.cabecera { border-bottom: 1px solid var(--borde); background: rgba(14, 24, 48, 0.82); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px); }
+.cabecera .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); font-family: var(--titulo); font-weight: 700; letter-spacing: 0.2px; }
+.marca img { width: 36px; height: 36px; border-radius: 9px; }
+.marca span b { color: var(--azul); font-weight: 700; }
+.nav { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; font-size: 15px; }
+.nav a { color: var(--texto); text-decoration: none; padding: 4px 0; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--azul); }
+.idioma { display: inline-flex; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; }
+.idioma button { background: transparent; color: var(--tenue); border: 0; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; min-height: 32px; }
+.idioma button[aria-pressed="true"] { background: var(--superficie); color: var(--texto); }
+
+/* Contenido */
+main { flex: 1; padding: 48px 0 56px; }
+h1, h2, h3 { font-family: var(--titulo); line-height: 1.25; color: #f3f4f6; }
+h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 12px; letter-spacing: -0.3px; }
+h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 8px; scroll-margin-top: 96px; }
+h3 { font-size: 17px; margin: 24px 0 8px; color: var(--dorado); }
+p, li { color: var(--texto); }
+.tenue { color: var(--tenue); }
+.sello { display: inline-block; font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--dorado); border: 1px solid rgba(245, 184, 65, 0.35); border-radius: 999px; padding: 3px 12px; margin-bottom: 16px; }
+.entradilla { font-size: 18px; color: #cbd5e1; max-width: 720px; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.92em; background: rgba(0, 168, 255, 0.1); border: 1px solid rgba(0, 168, 255, 0.22); border-radius: 5px; padding: 1px 6px; word-break: break-word; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+.tarjeta { background: linear-gradient(180deg, rgba(20, 43, 79, 0.75), rgba(20, 43, 79, 0.4)); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; }
+.tarjeta h3 { margin-top: 0; }
+.tarjeta p { margin: 0; color: #cbd5e1; }
+
+.tabla { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+.tabla th, .tabla td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+.tabla th { font-family: var(--titulo); font-weight: 600; color: var(--tenue); font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; }
+.desplazable { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.aviso { border-left: 3px solid var(--azul); background: rgba(0, 168, 255, 0.07); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 20px 0; }
+.indice { background: rgba(14, 24, 48, 0.7); border: 1px solid var(--borde); border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+.indice ol { margin: 0; }
+
+/* Datos que el propietario aún debe confirmar: muy visibles a propósito. */
+.pendiente { background: rgba(245, 184, 65, 0.16); color: var(--dorado); border: 1px dashed var(--dorado); border-radius: 4px; padding: 0 6px; font-weight: 600; }
+
+/* Pie: los enlaces legales siempre visibles, sin menú (requisito de TikTok). */
+.pie { border-top: 1px solid var(--borde); background: var(--fondo-2); padding: 24px 0 28px; font-size: 14px; color: var(--tenue); }
+.pie .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.pie nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.pie a { color: var(--texto); }
+
+/* Idiomas: español por defecto; sin JavaScript se ven ambos. */
+html.js [lang="en"]:not(html) { display: none; }
+html.js.en [lang="es"]:not(html) { display: none; }
+html.js.en [lang="en"]:not(html) { display: revert; }
+html:not(.js) [lang="en"].bloque { border-top: 1px dashed var(--borde); margin-top: 32px; padding-top: 16px; }
+
+@media (max-width: 560px) {
+  main { padding: 32px 0 40px; }
+  .nav { gap: 4px 12px; font-size: 14px; }
+  .entradilla { font-size: 16px; }
+  .tabla { font-size: 14px; }
+  .tabla thead { display: none; }
+  .tabla tr, .tabla td { display: block; }
+  .tabla tr { border-bottom: 1px solid var(--borde); padding: 10px 0; }
+  .tabla td { border: 0; padding: 4px 0; }
+  .tabla td:first-child { font-weight: 600; }
+  .tabla td[data-etiqueta]::before { content: attr(data-etiqueta) ": "; color: var(--tenue); font-size: 13px; }
+}
+.tabla td:first-child code { white-space: nowrap; }

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="NovaMind Social: aplicación de escritorio para publicar en redes" data-title-en="NovaMind Social: desktop app for social publishing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NovaMind Social: aplicación de escritorio para publicar en redes</title>
+<meta name="description" content="NovaMind Social es la herramienta interna de escritorio (Windows) con la que NovaMind prepara, programa y publica su contenido en Facebook, Instagram y TikTok. / NovaMind's internal Windows desktop tool to prepare, schedule and publish its content to Facebook, Instagram and TikTok.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/lang.js"></script>
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="index.html" data-interno><img src="assets/logo.png" alt="" width="36" height="36"><span>NovaMind <b>Social</b></span></a>
+    <nav class="nav" aria-label="Principal / Main">
+      <a href="index.html" data-interno aria-current="page"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+      <a href="terms.html" data-interno><span lang="es">Términos</span><span lang="en">Terms</span></a>
+      <a href="privacy.html" data-interno><span lang="es">Privacidad</span><span lang="en">Privacy</span></a>
+      <span class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="contenedor">
+
+    <!-- ===================== ESPAÑOL ===================== -->
+    <div class="bloque" lang="es">
+      <span class="sello">Herramienta interna · Windows · versión 0.1.0</span>
+      <h1>NovaMind Social</h1>
+      <p class="entradilla">NovaMind Social es la aplicación de escritorio para Windows con la que NovaMind prepara, programa y publica su propio contenido en Facebook, Instagram y TikTok desde un solo lugar. Funciona en el equipo de su propietario, sin servidores propios en la nube.</p>
+
+      <nav class="indice" aria-label="En esta página">
+        <ol>
+          <li><a href="#que-es-es">Qué es y qué no es</a></li>
+          <li><a href="#como-es">Cómo se usa</a></li>
+          <li><a href="#funciones-es">Funciones</a></li>
+          <li><a href="#redes-es">Qué publica en cada red</a></li>
+          <li><a href="#tiktok-es">Integración con TikTok</a></li>
+          <li><a href="#meta-es">Integración con Facebook e Instagram</a></li>
+          <li><a href="#seguridad-es">Seguridad y privacidad</a></li>
+          <li><a href="#requisitos-es">Requisitos</a></li>
+          <li><a href="#preguntas-es">Preguntas frecuentes</a></li>
+          <li><a href="#contacto-es">Contacto</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="que-es-es">Qué es y qué no es</h2>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>Es</h3><p>Una herramienta interna de NovaMind. Su propietario la usa en su equipo para administrar las cuentas propias de NovaMind en Facebook, Instagram y TikTok.</p></div>
+        <div class="tarjeta"><h3>No es</h3><p>Una plataforma pública ni un servicio para clientes. No tiene registro de usuarios, no se vende y no publica en cuentas de terceros.</p></div>
+      </div>
+
+      <h2 id="como-es">Cómo se usa</h2>
+      <ol>
+        <li><strong>Conectar las cuentas.</strong> Cada cuenta se autoriza en la página oficial de su red (OAuth). La aplicación nunca recibe contraseñas.</li>
+        <li><strong>Reunir el material.</strong> Las fotos y los videos se añaden a la biblioteca, que guarda una copia en el equipo.</li>
+        <li><strong>Redactar.</strong> El editor comprueba los límites de cada red antes de guardar.</li>
+        <li><strong>Programar.</strong> Se eligen la fecha, la hora (zona horaria de Costa Rica por defecto), las cuentas de destino y el modo de cada una.</li>
+        <li><strong>Publicar.</strong> A la hora indicada, el motor local publica mediante las API oficiales.</li>
+        <li><strong>Revisar.</strong> El historial muestra qué se publicó, con su enlace, y qué falló, con el motivo.</li>
+      </ol>
+
+      <h2 id="funciones-es">Funciones</h2>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>Panel</h3><p>Resume el estado del motor, las publicaciones por estado (por ejemplo, las que requieren atención) y las cuentas.</p></div>
+        <div class="tarjeta"><h3>Biblioteca</h3><p>Reúne fotos y videos en el equipo y evita duplicados mediante su huella SHA-256.</p></div>
+        <div class="tarjeta"><h3>Editor</h3><p>Redacta y valida el texto, el número de archivos y los formatos según cada red.</p></div>
+        <div class="tarjeta"><h3>Calendario y programación</h3><p>Muestra lo programado en una vista mensual; la fecha, la hora y los destinos se asignan en el editor.</p></div>
+        <div class="tarjeta"><h3>Tres modos de publicación</h3><p><strong>Directo:</strong> publica el motor. <strong>Asistido:</strong> avisa a la hora indicada para publicar a mano. <strong>Borrador:</strong> solo en TikTok, envía el video a la bandeja.</p></div>
+        <div class="tarjeta"><h3>Motor seguro ante cortes</h3><p>Si la conexión se corta justo al publicar, no reenvía a ciegas: primero comprueba en la red si la publicación ya existe. Las que llevan más de 24 horas vencidas no se publican solas.</p></div>
+        <div class="tarjeta"><h3>Arranque con Windows</h3><p>De forma opcional, el motor puede iniciarse sin ventana al encender el equipo, para no perder publicaciones programadas.</p></div>
+        <div class="tarjeta"><h3>Historial y registro</h3><p>Guardan cada intento y cada acción con su resultado. Nunca guardan tokens ni claves.</p></div>
+        <div class="tarjeta"><h3>Estadísticas</h3><p>Resumen de la actividad de publicación, calculado con los datos guardados en el propio equipo.</p></div>
+      </div>
+
+      <h2 id="redes-es">Qué publica en cada red</h2>
+      <div class="desplazable">
+        <table class="tabla">
+          <thead><tr><th>Contenido</th><th>Facebook (Página)</th><th>Instagram (profesional)</th><th>TikTok</th></tr></thead>
+          <tbody>
+            <tr><td>Solo texto</td><td data-etiqueta="Facebook">Sí</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td></tr>
+            <tr><td>Imágenes</td><td data-etiqueta="Facebook">Sí, una o varias</td><td data-etiqueta="Instagram">En modo asistido</td><td data-etiqueta="TikTok">En modo asistido</td></tr>
+            <tr><td>Video</td><td data-etiqueta="Facebook">Sí, uno</td><td data-etiqueta="Instagram">Sí, uno (reel)</td><td data-etiqueta="TikTok">Sí, uno, en privado («Solo yo»), o como borrador en la bandeja</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="tiktok-es">Integración con TikTok</h2>
+      <ul>
+        <li><strong>TikTok Login Kit para escritorio</strong> (OAuth 2.0 con PKCE). La autorización se hace en la página oficial de TikTok; la aplicación nunca ve la contraseña.</li>
+        <li><strong>Permisos solicitados, solo tres:</strong>
+          <ul>
+            <li><code>user.info.basic</code>: identificar la cuenta conectada.</li>
+            <li><code>video.upload</code>: enviar un video como borrador a la bandeja de TikTok.</li>
+            <li><code>video.publish</code>: publicar un video directamente.</li>
+          </ul>
+          El detalle está en la <a href="privacy.html#tiktok" data-interno>Política de Privacidad</a>.</li>
+        <li><strong>Content Posting API.</strong> El video se sube por partes desde el equipo. Antes de publicar, la aplicación consulta las opciones de privacidad de la cuenta; después confirma el resultado con el estado de la publicación.</li>
+        <li><strong>Privacidad.</strong> Las publicaciones directas salen en privado («Solo yo»), como exige TikTok a las aplicaciones que no han pasado su auditoría. Las fotos no se publican en TikTok por API.</li>
+      </ul>
+
+      <h2 id="meta-es">Integración con Facebook e Instagram</h2>
+      <p>Usa el inicio de sesión de Meta (OAuth) y la Graph API para publicar en una Página de Facebook y en la cuenta profesional de Instagram vinculada a ella. Desde Cuentas, la aplicación puede comprobar, sin publicar nada, que cada cuenta sigue conectada y conserva sus permisos.</p>
+
+      <h2 id="seguridad-es">Seguridad y privacidad</h2>
+      <ul>
+        <li><strong>Sin contraseñas:</strong> toda conexión se hace por OAuth, en la página oficial de cada red.</li>
+        <li><strong>Tokens cifrados:</strong> se cifran con la protección de datos de Windows (DPAPI), ligada al usuario de Windows. No se guardan en la base de datos ni en el registro de actividad.</li>
+        <li><strong>Solo en el equipo:</strong> la interfaz la sirve un servidor local que solo escucha en <code>127.0.0.1</code> y exige un código aleatorio nuevo en cada arranque.</li>
+        <li><strong>Sin terceros:</strong> la información solo se envía a las API oficiales de TikTok y de Meta. No hay publicidad, analítica ni venta de datos.</li>
+        <li><strong>Desconexión:</strong> cada cuenta se desconecta desde la aplicación, lo que borra su token del equipo, y desde la configuración de la propia red.</li>
+      </ul>
+      <p>Detalles completos: <a href="privacy.html" data-interno>Política de Privacidad</a> y <a href="terms.html" data-interno>Términos de Servicio</a>.</p>
+
+      <h2 id="requisitos-es">Requisitos</h2>
+      <ul>
+        <li>Un equipo con Windows (la aplicación se usa en Windows 11), encendido y con Internet a la hora de publicar.</li>
+        <li>Para Facebook: una Página de la que se sea administrador. Para Instagram: una cuenta profesional vinculada a esa Página. Para TikTok: la cuenta de TikTok.</li>
+        <li>Una app de desarrollador propia en Meta y otra en TikTok, cuyas claves se guardan cifradas en el equipo.</li>
+      </ul>
+
+      <h2 id="preguntas-es">Preguntas frecuentes</h2>
+      <h3>¿Puedo usarla para mis clientes o para otras cuentas?</h3>
+      <p>No. Es una herramienta interna para las cuentas propias de NovaMind.</p>
+      <h3>¿NovaMind Social guarda mi contraseña de TikTok?</h3>
+      <p>No. La autorización se hace en la página de TikTok, y la aplicación solo recibe un acceso limitado a los tres permisos indicados.</p>
+      <h3>¿Dónde están mis datos?</h3>
+      <p>En el equipo donde está instalada la aplicación. NovaMind no tiene servidores que los reciban.</p>
+      <h3>¿Cómo desconecto TikTok y borro los datos?</h3>
+      <p>Los pasos están en la <a href="privacy.html#eliminar-es" data-interno>Política de Privacidad, punto 8</a>.</p>
+
+      <h2 id="contacto-es">Contacto</h2>
+      <p>Responsable: Jeffry Gutiérrez Valverde (persona física), Costa Rica.</p>
+      <p>Correo de contacto para privacidad, soporte y solicitudes de eliminación de datos: <a href="mailto:jeffrygutierrezvalverde@gmail.com">jeffrygutierrezvalverde@gmail.com</a></p>
+    </div>
+
+    <!-- ===================== ENGLISH ===================== -->
+    <div class="bloque" lang="en">
+      <span class="sello">Internal tool · Windows · version 0.1.0</span>
+      <h1>NovaMind Social</h1>
+      <p class="entradilla">NovaMind Social is the Windows desktop application that NovaMind uses to prepare, schedule and publish its own content to Facebook, Instagram and TikTok from one place. It runs on its owner's computer, with no cloud servers of its own.</p>
+
+      <nav class="indice" aria-label="On this page">
+        <ol>
+          <li><a href="#que-es-en">What it is and what it is not</a></li>
+          <li><a href="#como-en">How it is used</a></li>
+          <li><a href="#funciones-en">Features</a></li>
+          <li><a href="#redes-en">What it publishes on each network</a></li>
+          <li><a href="#tiktok-en">TikTok integration</a></li>
+          <li><a href="#meta-en">Facebook and Instagram integration</a></li>
+          <li><a href="#seguridad-en">Security and privacy</a></li>
+          <li><a href="#requisitos-en">Requirements</a></li>
+          <li><a href="#preguntas-en">Frequently asked questions</a></li>
+          <li><a href="#contacto-en">Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="que-es-en">What it is and what it is not</h2>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>It is</h3><p>An internal NovaMind tool. Its owner uses it on their computer to manage NovaMind's own Facebook, Instagram and TikTok accounts.</p></div>
+        <div class="tarjeta"><h3>It is not</h3><p>A public platform or a service for clients. It has no user sign-up, is not sold, and does not publish to third-party accounts.</p></div>
+      </div>
+
+      <h2 id="como-en">How it is used</h2>
+      <ol>
+        <li><strong>Connect the accounts.</strong> Each account is authorized on its network's official page (OAuth). The application never receives passwords.</li>
+        <li><strong>Gather the material.</strong> Photos and videos are added to the library, which keeps a copy on the computer.</li>
+        <li><strong>Draft.</strong> The editor checks each network's limits before saving.</li>
+        <li><strong>Schedule.</strong> Pick the date, the time (Costa Rica time zone by default), the target accounts and the mode for each one.</li>
+        <li><strong>Publish.</strong> At the set time, the local engine publishes through the official APIs.</li>
+        <li><strong>Review.</strong> The history shows what was published, with its link, and what failed, with the reason.</li>
+      </ol>
+
+      <h2 id="funciones-en">Features</h2>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>Dashboard</h3><p>Summarizes the engine's status, posts by status (for example, those that need attention) and the accounts.</p></div>
+        <div class="tarjeta"><h3>Library</h3><p>Keeps photos and videos on the computer and avoids duplicates using their SHA-256 fingerprint.</p></div>
+        <div class="tarjeta"><h3>Editor</h3><p>Drafts and validates text, number of files and formats for each network.</p></div>
+        <div class="tarjeta"><h3>Calendar and scheduling</h3><p>Shows what is scheduled in a monthly view; the date, time and targets are set in the editor.</p></div>
+        <div class="tarjeta"><h3>Three publishing modes</h3><p><strong>Direct:</strong> the engine publishes. <strong>Assisted:</strong> a reminder at the set time to publish by hand. <strong>Draft:</strong> TikTok only, sends the video to the inbox.</p></div>
+        <div class="tarjeta"><h3>Engine that survives drops</h3><p>If the connection drops right while publishing, it does not blindly resend: it first checks with the network whether the post already exists. Posts more than 24 hours overdue are not published automatically.</p></div>
+        <div class="tarjeta"><h3>Start with Windows</h3><p>Optionally, the engine can start without a window when the computer is turned on, so scheduled posts are not missed.</p></div>
+        <div class="tarjeta"><h3>History and log</h3><p>Record every attempt and action with its result. They never store tokens or keys.</p></div>
+        <div class="tarjeta"><h3>Statistics</h3><p>A summary of publishing activity, calculated from the data stored on the computer itself.</p></div>
+      </div>
+
+      <h2 id="redes-en">What it publishes on each network</h2>
+      <div class="desplazable">
+        <table class="tabla">
+          <thead><tr><th>Content</th><th>Facebook (Page)</th><th>Instagram (professional)</th><th>TikTok</th></tr></thead>
+          <tbody>
+            <tr><td>Text only</td><td data-etiqueta="Facebook">Yes</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td></tr>
+            <tr><td>Images</td><td data-etiqueta="Facebook">Yes, one or more</td><td data-etiqueta="Instagram">Assisted mode</td><td data-etiqueta="TikTok">Assisted mode</td></tr>
+            <tr><td>Video</td><td data-etiqueta="Facebook">Yes, one</td><td data-etiqueta="Instagram">Yes, one (reel)</td><td data-etiqueta="TikTok">Yes, one, private ("Only me"), or as a draft in the inbox</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="tiktok-en">TikTok integration</h2>
+      <ul>
+        <li><strong>TikTok Login Kit for Desktop</strong> (OAuth 2.0 with PKCE). Authorization happens on TikTok's official page; the application never sees the password.</li>
+        <li><strong>Scopes requested, only three:</strong>
+          <ul>
+            <li><code>user.info.basic</code>: identify the connected account.</li>
+            <li><code>video.upload</code>: send a video as a draft to the TikTok inbox.</li>
+            <li><code>video.publish</code>: publish a video directly.</li>
+          </ul>
+          Details are in the <a href="privacy.html#tiktok-en" data-interno>Privacy Policy</a>.</li>
+        <li><strong>Content Posting API.</strong> The video is uploaded in chunks from the computer. Before publishing, the application checks the account's privacy options; afterwards it confirms the result with the post's status.</li>
+        <li><strong>Privacy.</strong> Direct posts are published privately ("Only me"), as TikTok requires of applications that have not passed its audit. Photos are not published to TikTok through the API.</li>
+      </ul>
+
+      <h2 id="meta-en">Facebook and Instagram integration</h2>
+      <p>It uses Meta login (OAuth) and the Graph API to publish to a Facebook Page and to the Instagram professional account linked to it. From Accounts, the application can check, without publishing anything, that each account is still connected and keeps its permissions.</p>
+
+      <h2 id="seguridad-en">Security and privacy</h2>
+      <ul>
+        <li><strong>No passwords:</strong> every connection goes through OAuth, on each network's official page.</li>
+        <li><strong>Encrypted tokens:</strong> they are encrypted with Windows Data Protection (DPAPI), tied to the Windows user. They are not stored in the database or in the activity log.</li>
+        <li><strong>On the computer only:</strong> the interface is served by a local server that listens only on <code>127.0.0.1</code> and requires a new random code each time it starts.</li>
+        <li><strong>No third parties:</strong> information is sent only to the official TikTok and Meta APIs. There is no advertising, no analytics and no sale of data.</li>
+        <li><strong>Disconnecting:</strong> each account is disconnected from the application, which deletes its token from the computer, and from the network's own settings.</li>
+      </ul>
+      <p>Full details: <a href="privacy.html?lang=en" data-interno>Privacy Policy</a> and <a href="terms.html?lang=en" data-interno>Terms of Service</a>.</p>
+
+      <h2 id="requisitos-en">Requirements</h2>
+      <ul>
+        <li>A Windows computer (the application is used on Windows 11), on and connected to the Internet at publishing time.</li>
+        <li>For Facebook: a Page you administer. For Instagram: a professional account linked to that Page. For TikTok: the TikTok account.</li>
+        <li>Your own developer app on Meta and another on TikTok, whose keys are stored encrypted on the computer.</li>
+      </ul>
+
+      <h2 id="preguntas-en">Frequently asked questions</h2>
+      <h3>Can I use it for my clients or other accounts?</h3>
+      <p>No. It is an internal tool for NovaMind's own accounts.</p>
+      <h3>Does NovaMind Social store my TikTok password?</h3>
+      <p>No. Authorization happens on TikTok's page, and the application only receives limited access to the three scopes listed.</p>
+      <h3>Where is my data?</h3>
+      <p>On the computer where the application is installed. NovaMind has no servers that receive it.</p>
+      <h3>How do I disconnect TikTok and delete my data?</h3>
+      <p>The steps are in the <a href="privacy.html?lang=en#eliminar-en" data-interno>Privacy Policy, section 8</a>.</p>
+
+      <h2 id="contacto-en">Contact</h2>
+      <p>Responsible party: Jeffry Gutiérrez Valverde (individual), Costa Rica.</p>
+      <p>Contact email for privacy, support and data deletion requests: <a href="mailto:jeffrygutierrezvalverde@gmail.com">jeffrygutierrezvalverde@gmail.com</a></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <span>© 2026 NovaMind Social · Costa Rica</span>
+    <nav aria-label="Legal">
+      <a href="terms.html" data-interno><span lang="es">Términos de Servicio</span><span lang="en">Terms of Service</span></a>
+      <a href="privacy.html" data-interno><span lang="es">Política de Privacidad</span><span lang="en">Privacy Policy</span></a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
