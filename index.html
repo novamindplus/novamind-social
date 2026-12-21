@@ -70,7 +70,7 @@
         <div class="tarjeta"><h3>Biblioteca</h3><p>Reúne fotos y videos en el equipo y evita duplicados mediante su huella SHA-256.</p></div>
         <div class="tarjeta"><h3>Editor</h3><p>Redacta y valida el texto, el número de archivos y los formatos según cada red.</p></div>
         <div class="tarjeta"><h3>Calendario y programación</h3><p>Muestra lo programado en una vista mensual; la fecha, la hora y los destinos se asignan en el editor.</p></div>
-        <div class="tarjeta"><h3>Tres modos de publicación</h3><p><strong>Directo:</strong> publica el motor. <strong>Asistido:</strong> avisa a la hora indicada para publicar a mano. <strong>Borrador:</strong> solo en TikTok, envía el video a la bandeja.</p></div>
+        <div class="tarjeta"><h3>Tres modos de publicación</h3><p><strong>Directo</strong> (Facebook e Instagram): publica el motor. <strong>Asistido:</strong> avisa a la hora indicada para publicar a mano. <strong>Borrador</strong> (solo TikTok): envía el video a tu bandeja de TikTok, donde lo terminas tú.</p></div>
         <div class="tarjeta"><h3>Motor seguro ante cortes</h3><p>Si la conexión se corta justo al publicar, no reenvía a ciegas: primero comprueba en la red si la publicación ya existe. Las que llevan más de 24 horas vencidas no se publican solas.</p></div>
         <div class="tarjeta"><h3>Arranque con Windows</h3><p>De forma opcional, el motor puede iniciarse sin ventana al encender el equipo, para no perder publicaciones programadas.</p></div>
         <div class="tarjeta"><h3>Historial y registro</h3><p>Guardan cada intento y cada acción con su resultado. Nunca guardan tokens ni claves.</p></div>
@@ -84,7 +84,7 @@
           <tbody>
             <tr><td>Solo texto</td><td data-etiqueta="Facebook">Sí</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td></tr>
             <tr><td>Imágenes</td><td data-etiqueta="Facebook">Sí, una o varias</td><td data-etiqueta="Instagram">En modo asistido</td><td data-etiqueta="TikTok">En modo asistido</td></tr>
-            <tr><td>Video</td><td data-etiqueta="Facebook">Sí, uno</td><td data-etiqueta="Instagram">Sí, uno (reel)</td><td data-etiqueta="TikTok">Sí, uno, en privado («Solo yo»), o como borrador en la bandeja</td></tr>
+            <tr><td>Video</td><td data-etiqueta="Facebook">Sí, uno</td><td data-etiqueta="Instagram">Sí, uno (reel)</td><td data-etiqueta="TikTok">Uno, solo como borrador en tu bandeja de TikTok; lo publicas tú desde TikTok</td></tr>
           </tbody>
         </table>
       </div>
@@ -92,15 +92,14 @@
       <h2 id="tiktok-es">Integración con TikTok</h2>
       <ul>
         <li><strong>TikTok Login Kit para escritorio</strong> (OAuth 2.0 con PKCE). La autorización se hace en la página oficial de TikTok; la aplicación nunca ve la contraseña.</li>
-        <li><strong>Permisos solicitados, solo tres:</strong>
+        <li><strong>Permisos solicitados, solo dos:</strong>
           <ul>
             <li><code>user.info.basic</code>: identificar la cuenta conectada.</li>
             <li><code>video.upload</code>: enviar un video como borrador a la bandeja de TikTok.</li>
-            <li><code>video.publish</code>: publicar un video directamente.</li>
           </ul>
           El detalle está en la <a href="privacy.html#tiktok" data-interno>Política de Privacidad</a>.</li>
-        <li><strong>Content Posting API.</strong> El video se sube por partes desde el equipo. Antes de publicar, la aplicación consulta las opciones de privacidad de la cuenta; después confirma el resultado con el estado de la publicación.</li>
-        <li><strong>Privacidad.</strong> Las publicaciones directas salen en privado («Solo yo»), como exige TikTok a las aplicaciones que no han pasado su auditoría. Las fotos no se publican en TikTok por API.</li>
+        <li><strong>Content Posting API, solo «Upload».</strong> El video se sube por partes desde el equipo a la bandeja de entrada de TikTok. La aplicación confirma la entrega con el estado del envío.</li>
+        <li><strong>NovaMind Social no publica en TikTok.</strong> El titular abre la notificación en la app de TikTok, edita el video, elige la privacidad y decide si lo publica. No se solicita <code>video.publish</code>. Las fotos no se envían a TikTok por API.</li>
       </ul>
 
       <h2 id="meta-es">Integración con Facebook e Instagram</h2>
@@ -127,7 +126,7 @@
       <h3>¿Puedo usarla para mis clientes o para otras cuentas?</h3>
       <p>No. Es una herramienta interna para las cuentas propias de NovaMind.</p>
       <h3>¿NovaMind Social guarda mi contraseña de TikTok?</h3>
-      <p>No. La autorización se hace en la página de TikTok, y la aplicación solo recibe un acceso limitado a los tres permisos indicados.</p>
+      <p>No. La autorización se hace en la página de TikTok, y la aplicación solo recibe un acceso limitado a los dos permisos indicados.</p>
       <h3>¿Dónde están mis datos?</h3>
       <p>En el equipo donde está instalada la aplicación. NovaMind no tiene servidores que los reciban.</p>
       <h3>¿Cómo desconecto TikTok y borro los datos?</h3>
@@ -181,7 +180,7 @@
         <div class="tarjeta"><h3>Library</h3><p>Keeps photos and videos on the computer and avoids duplicates using their SHA-256 fingerprint.</p></div>
         <div class="tarjeta"><h3>Editor</h3><p>Drafts and validates text, number of files and formats for each network.</p></div>
         <div class="tarjeta"><h3>Calendar and scheduling</h3><p>Shows what is scheduled in a monthly view; the date, time and targets are set in the editor.</p></div>
-        <div class="tarjeta"><h3>Three publishing modes</h3><p><strong>Direct:</strong> the engine publishes. <strong>Assisted:</strong> a reminder at the set time to publish by hand. <strong>Draft:</strong> TikTok only, sends the video to the inbox.</p></div>
+        <div class="tarjeta"><h3>Three publishing modes</h3><p><strong>Direct</strong> (Facebook and Instagram): the engine publishes. <strong>Assisted:</strong> a reminder at the set time to publish by hand. <strong>Draft</strong> (TikTok only): sends the video to your TikTok inbox, where you finish it.</p></div>
         <div class="tarjeta"><h3>Engine that survives drops</h3><p>If the connection drops right while publishing, it does not blindly resend: it first checks with the network whether the post already exists. Posts more than 24 hours overdue are not published automatically.</p></div>
         <div class="tarjeta"><h3>Start with Windows</h3><p>Optionally, the engine can start without a window when the computer is turned on, so scheduled posts are not missed.</p></div>
         <div class="tarjeta"><h3>History and log</h3><p>Record every attempt and action with its result. They never store tokens or keys.</p></div>
@@ -195,7 +194,7 @@
           <tbody>
             <tr><td>Text only</td><td data-etiqueta="Facebook">Yes</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td></tr>
             <tr><td>Images</td><td data-etiqueta="Facebook">Yes, one or more</td><td data-etiqueta="Instagram">Assisted mode</td><td data-etiqueta="TikTok">Assisted mode</td></tr>
-            <tr><td>Video</td><td data-etiqueta="Facebook">Yes, one</td><td data-etiqueta="Instagram">Yes, one (reel)</td><td data-etiqueta="TikTok">Yes, one, private ("Only me"), or as a draft in the inbox</td></tr>
+            <tr><td>Video</td><td data-etiqueta="Facebook">Yes, one</td><td data-etiqueta="Instagram">Yes, one (reel)</td><td data-etiqueta="TikTok">One, only as a draft in your TikTok inbox; you post it from TikTok</td></tr>
           </tbody>
         </table>
       </div>
@@ -203,15 +202,14 @@
       <h2 id="tiktok-en">TikTok integration</h2>
       <ul>
         <li><strong>TikTok Login Kit for Desktop</strong> (OAuth 2.0 with PKCE). Authorization happens on TikTok's official page; the application never sees the password.</li>
-        <li><strong>Scopes requested, only three:</strong>
+        <li><strong>Scopes requested, only two:</strong>
           <ul>
             <li><code>user.info.basic</code>: identify the connected account.</li>
             <li><code>video.upload</code>: send a video as a draft to the TikTok inbox.</li>
-            <li><code>video.publish</code>: publish a video directly.</li>
           </ul>
           Details are in the <a href="privacy.html#tiktok-en" data-interno>Privacy Policy</a>.</li>
-        <li><strong>Content Posting API.</strong> The video is uploaded in chunks from the computer. Before publishing, the application checks the account's privacy options; afterwards it confirms the result with the post's status.</li>
-        <li><strong>Privacy.</strong> Direct posts are published privately ("Only me"), as TikTok requires of applications that have not passed its audit. Photos are not published to TikTok through the API.</li>
+        <li><strong>Content Posting API, "Upload" only.</strong> The video is uploaded in chunks from the computer to the TikTok inbox. The application confirms delivery with the upload status.</li>
+        <li><strong>NovaMind Social does not post to TikTok.</strong> The account holder opens the notification in the TikTok app, edits the video, chooses the privacy setting and decides whether to post it. <code>video.publish</code> is not requested. Photos are not sent to TikTok through the API.</li>
       </ul>
 
       <h2 id="meta-en">Facebook and Instagram integration</h2>
@@ -238,7 +236,7 @@
       <h3>Can I use it for my clients or other accounts?</h3>
       <p>No. It is an internal tool for NovaMind's own accounts.</p>
       <h3>Does NovaMind Social store my TikTok password?</h3>
-      <p>No. Authorization happens on TikTok's page, and the application only receives limited access to the three scopes listed.</p>
+      <p>No. Authorization happens on TikTok's page, and the application only receives limited access to the two scopes listed.</p>
       <h3>Where is my data?</h3>
       <p>On the computer where the application is installed. NovaMind has no servers that receive it.</p>
       <h3>How do I disconnect TikTok and delete my data?</h3>

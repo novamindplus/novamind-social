@@ -56,36 +56,33 @@
       <p>NovaMind Social es una herramienta interna. La usa su propietario para administrar las cuentas propias de NovaMind. No tiene registro de usuarios ni publica en cuentas de terceros.</p>
 
       <h2 id="tiktok">2. Datos que se solicitan mediante TikTok Login Kit</h2>
-      <p>La cuenta de TikTok se conecta con <strong>TikTok Login Kit para escritorio</strong> (OAuth 2.0 con PKCE). El titular inicia sesión y autoriza en la página oficial de TikTok, en su navegador. NovaMind Social nunca recibe ni guarda la contraseña de TikTok. La aplicación solicita únicamente estos tres permisos:</p>
+      <p>La cuenta de TikTok se conecta con <strong>TikTok Login Kit para escritorio</strong> (OAuth 2.0 con PKCE). El titular inicia sesión y autoriza en la página oficial de TikTok, en su navegador. NovaMind Social nunca recibe ni guarda la contraseña de TikTok. La aplicación solicita únicamente estos dos permisos:</p>
       <div class="desplazable">
         <table class="tabla">
           <thead><tr><th>Permiso</th><th>Para qué se usa</th></tr></thead>
           <tbody>
             <tr><td><code>user.info.basic</code></td><td>Leer el identificador de la cuenta en la app (<code>open_id</code>) y su nombre visible (<code>display_name</code>). Sirve para mostrar qué cuenta se conectó y asociarla a la cuenta registrada en NovaMind Social.</td></tr>
-            <tr><td><code>video.upload</code></td><td>Enviar un video como borrador a la bandeja de entrada de TikTok («modo borrador»). El titular lo revisa y termina de publicar desde la app de TikTok.</td></tr>
-            <tr><td><code>video.publish</code></td><td>Publicar directamente un video en la cuenta, en la fecha programada. Antes de publicar, la aplicación consulta las opciones de privacidad que TikTok ofrece a la cuenta. Después consulta el estado de la publicación para confirmarla y no publicarla dos veces. Mientras la aplicación no haya superado la auditoría de TikTok, publica solo con privacidad «Solo yo».</td></tr>
+            <tr><td><code>video.upload</code></td><td>Enviar un video, como borrador, a la bandeja de entrada de TikTok del titular. Después la aplicación consulta el estado del envío para confirmar que llegó y no enviarlo dos veces. <strong>NovaMind Social no publica en TikTok:</strong> el titular abre la notificación en la app de TikTok, edita el video, elige la privacidad y decide si lo publica.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>No se solicitan otros permisos de TikTok. La aplicación no lee la lista de videos, los seguidores, los mensajes, el correo ni el teléfono de la cuenta.</p>
+      <p>No se solicitan otros permisos de TikTok; en particular, no se solicita <code>video.publish</code> (publicación directa). La aplicación no lee la lista de videos, los seguidores, los mensajes, el correo ni el teléfono de la cuenta.</p>
 
       <h2 id="tiktok-recibe-es">3. Información que se obtiene de TikTok</h2>
       <ul>
         <li><strong>Tokens de acceso y de renovación</strong>, con sus fechas de vencimiento.</li>
         <li><strong>Lista de permisos concedidos</strong> por el titular.</li>
         <li><strong>Identificador <code>open_id</code></strong> y <strong>nombre visible</strong> de la cuenta.</li>
-        <li><strong>Opciones de privacidad</strong> que TikTok permite a la cuenta, consultadas en el momento de publicar.</li>
-        <li><strong>Datos de cada publicación</strong>: el identificador de envío (<code>publish_id</code>), su estado (por ejemplo, en proceso, completada o fallida, con el motivo) y, si TikTok lo devuelve, el identificador de la publicación.</li>
+        <li><strong>Datos de cada envío</strong>: el identificador de envío (<code>publish_id</code>) y su estado (por ejemplo, en proceso, entregado en la bandeja o fallido, con el motivo).</li>
       </ul>
 
       <h2 id="tiktok-envia-es">4. Información que se envía a TikTok</h2>
-      <p>Solo cuando el titular programa o publica un video, se envía a TikTok:</p>
+      <p>Solo cuando llega la hora de un video programado por el titular, se envía a TikTok:</p>
       <ul>
         <li>El <strong>archivo de video</strong> elegido, subido desde el equipo.</li>
-        <li>El <strong>texto</strong> de la publicación, con un máximo de 2.200 caracteres.</li>
-        <li>La <strong>configuración</strong> de la publicación: privacidad «Solo yo» y comentarios, dúos y stitch permitidos.</li>
+        <li>Sus <strong>datos técnicos</strong>: tamaño y número de partes en que se sube.</li>
       </ul>
-      <p>Las fotos no se publican en TikTok por API.</p>
+      <p>No se envían el texto, la privacidad ni otros ajustes de publicación: los decide el titular dentro de TikTok. Las fotos no se envían a TikTok por API.</p>
 
       <h2 id="tokens-es">5. Cómo se procesan y almacenan los tokens</h2>
       <ul>
@@ -93,7 +90,7 @@
         <li>Los tokens se guardan <strong>cifrados con la protección de datos de Windows (DPAPI)</strong>, ligada al usuario de Windows. Solo esa cuenta de Windows, en ese equipo, puede descifrarlos. Las claves de la app de desarrollador (Client Key y Client Secret) se guardan igual.</li>
         <li>Los tokens <strong>no se guardan</strong> en la base de datos ni en el registro de actividad, y la interfaz de la aplicación no los recibe. Los mensajes de error se filtran para que no los contengan.</li>
         <li>El token de acceso se renueva automáticamente con el token de renovación, en los plazos que fija TikTok. Si la renovación vence o el titular retira el permiso, la cuenta aparece como «Acceso vencido» y hay que volver a conectarla.</li>
-        <li>Los tokens solo se usan para hacer lo que el titular pide: publicar o enviar a la bandeja sus videos y consultar su estado.</li>
+        <li>Los tokens solo se usan para hacer lo que el titular pide: enviar sus videos a la bandeja de TikTok y consultar el estado del envío.</li>
       </ul>
 
       <h2 id="local-es">6. Información que permanece en el equipo</h2>
@@ -169,36 +166,33 @@
       <p>NovaMind Social is an internal tool. Its owner uses it to manage NovaMind's own accounts. It has no user sign-up and does not publish to third-party accounts.</p>
 
       <h2 id="tiktok-en">2. Data requested through TikTok Login Kit</h2>
-      <p>The TikTok account is connected with <strong>TikTok Login Kit for Desktop</strong> (OAuth 2.0 with PKCE). The account holder signs in and authorizes on TikTok's official page, in their browser. NovaMind Social never receives or stores the TikTok password. The application requests only these three scopes:</p>
+      <p>The TikTok account is connected with <strong>TikTok Login Kit for Desktop</strong> (OAuth 2.0 with PKCE). The account holder signs in and authorizes on TikTok's official page, in their browser. NovaMind Social never receives or stores the TikTok password. The application requests only these two scopes:</p>
       <div class="desplazable">
         <table class="tabla">
           <thead><tr><th>Scope</th><th>What it is used for</th></tr></thead>
           <tbody>
             <tr><td><code>user.info.basic</code></td><td>Read the account's identifier for the app (<code>open_id</code>) and its display name (<code>display_name</code>). This shows which account was connected and links it to the account registered in NovaMind Social.</td></tr>
-            <tr><td><code>video.upload</code></td><td>Send a video as a draft to the TikTok inbox ("draft mode"). The account holder reviews it and finishes publishing it in the TikTok app.</td></tr>
-            <tr><td><code>video.publish</code></td><td>Publish a video directly to the account at the scheduled time. Before publishing, the application checks the privacy options TikTok offers the account. Afterwards, it checks the post's status to confirm it and avoid publishing it twice. Until the application has passed TikTok's audit, it publishes only with "Only me" privacy.</td></tr>
+            <tr><td><code>video.upload</code></td><td>Send a video, as a draft, to the account holder's TikTok inbox. The application then checks the upload's status to confirm it arrived and avoid sending it twice. <strong>NovaMind Social does not post to TikTok:</strong> the account holder opens the notification in the TikTok app, edits the video, chooses the privacy setting and decides whether to post it.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>No other TikTok scopes are requested. The application does not read the account's video list, followers, messages, email or phone number.</p>
+      <p>No other TikTok scopes are requested; in particular, <code>video.publish</code> (direct posting) is not requested. The application does not read the account's video list, followers, messages, email or phone number.</p>
 
       <h2 id="tiktok-recibe-en">3. Information obtained from TikTok</h2>
       <ul>
         <li><strong>Access and refresh tokens</strong>, with their expiry dates.</li>
         <li>The <strong>list of scopes granted</strong> by the account holder.</li>
         <li>The account's <strong><code>open_id</code></strong> and <strong>display name</strong>.</li>
-        <li>The <strong>privacy options</strong> TikTok allows for the account, checked at publishing time.</li>
-        <li><strong>Data about each post</strong>: the upload identifier (<code>publish_id</code>), its status (for example processing, complete or failed, with the reason) and, if TikTok returns it, the post identifier.</li>
+        <li><strong>Data about each upload</strong>: the upload identifier (<code>publish_id</code>) and its status (for example processing, delivered to the inbox or failed, with the reason).</li>
       </ul>
 
       <h2 id="tiktok-envia-en">4. Information sent to TikTok</h2>
-      <p>Only when the account holder schedules or publishes a video, the following is sent to TikTok:</p>
+      <p>Only when a video scheduled by the account holder is due, the following is sent to TikTok:</p>
       <ul>
         <li>The chosen <strong>video file</strong>, uploaded from the computer.</li>
-        <li>The post's <strong>text</strong>, up to 2,200 characters.</li>
-        <li>The post's <strong>settings</strong>: "Only me" privacy, with comments, duets and stitches allowed.</li>
+        <li>Its <strong>technical details</strong>: size and number of chunks it is uploaded in.</li>
       </ul>
-      <p>Photos are not published to TikTok through the API.</p>
+      <p>No caption, privacy or other post settings are sent: the account holder decides them inside TikTok. Photos are not sent to TikTok through the API.</p>
 
       <h2 id="tokens-en">5. How tokens are processed and stored</h2>
       <ul>
@@ -206,7 +200,7 @@
         <li>Tokens are stored <strong>encrypted with Windows Data Protection (DPAPI)</strong>, tied to the Windows user. Only that Windows account, on that computer, can decrypt them. The developer app keys (Client Key and Client Secret) are stored the same way.</li>
         <li>Tokens are <strong>not stored</strong> in the database or in the activity log, and the application's interface never receives them. Error messages are filtered so they do not contain them.</li>
         <li>The access token is renewed automatically with the refresh token, within the periods TikTok sets. If renewal expires or the account holder revokes access, the account shows as "Access expired" and must be connected again.</li>
-        <li>Tokens are used only to do what the account holder asks: publish or send their videos to the inbox, and check their status.</li>
+        <li>Tokens are used only to do what the account holder asks: send their videos to the TikTok inbox and check the upload status.</li>
       </ul>
 
       <h2 id="local-en">6. Information that stays on the computer</h2>
