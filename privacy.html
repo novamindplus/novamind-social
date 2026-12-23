@@ -31,9 +31,9 @@
     <article class="bloque" lang="es">
       <span class="sello">Documento legal</span>
       <h1>Política de Privacidad</h1>
-      <p class="tenue">Última actualización: 20 de diciembre de 2026</p>
+      <p class="tenue">Última actualización: 23 de diciembre de 2026</p>
 
-      <p>Esta política explica qué datos trata <strong>NovaMind Social</strong>, la aplicación de escritorio para Windows con la que NovaMind prepara, programa y publica su contenido en TikTok, Facebook e Instagram. También explica cómo se guardan y protegen esos datos y cómo se eliminan. Se aplica a la aplicación y a este sitio web.</p>
+      <p>Esta política explica qué datos trata <strong>NovaMind Social</strong>, la aplicación de escritorio para Windows con la que NovaMind prepara, programa y publica su contenido en TikTok, Facebook, Instagram y YouTube. La aplicación se llama ahora <strong>My Second Brain Social</strong>; es la misma, y en esta política se usa su nombre anterior. También explica cómo se guardan y protegen esos datos y cómo se eliminan. Se aplica a la aplicación y a este sitio web.</p>
 
       <nav class="indice" aria-label="Contenido">
         <ol>
@@ -47,6 +47,7 @@
           <li><a href="#eliminar-es">Desconectar la cuenta y eliminar los datos</a></li>
           <li><a href="#sitio-es">Este sitio web</a></li>
           <li><a href="#otros-es">Menores, seguridad y cambios</a></li>
+          <li><a href="#youtube-es">YouTube y Google</a></li>
           <li><a href="#contacto-es">Contacto</a></li>
         </ol>
       </nav>
@@ -56,17 +57,19 @@
       <p>NovaMind Social es una herramienta interna. La usa su propietario para administrar las cuentas propias de NovaMind. No tiene registro de usuarios ni publica en cuentas de terceros.</p>
 
       <h2 id="tiktok">2. Datos que se solicitan mediante TikTok Login Kit</h2>
-      <p>La cuenta de TikTok se conecta con <strong>TikTok Login Kit para escritorio</strong> (OAuth 2.0 con PKCE). El titular inicia sesión y autoriza en la página oficial de TikTok, en su navegador. NovaMind Social nunca recibe ni guarda la contraseña de TikTok. La aplicación solicita únicamente estos dos permisos:</p>
+      <p>La cuenta de TikTok se conecta con <strong>TikTok Login Kit para escritorio</strong> (OAuth 2.0 con PKCE). El titular inicia sesión y autoriza en la página oficial de TikTok, en su navegador. NovaMind Social nunca recibe ni guarda la contraseña de TikTok. La aplicación solicita únicamente estos cuatro permisos:</p>
       <div class="desplazable">
         <table class="tabla">
           <thead><tr><th>Permiso</th><th>Para qué se usa</th></tr></thead>
           <tbody>
             <tr><td><code>user.info.basic</code></td><td>Leer el identificador de la cuenta en la app (<code>open_id</code>) y su nombre visible (<code>display_name</code>). Sirve para mostrar qué cuenta se conectó y asociarla a la cuenta registrada en NovaMind Social.</td></tr>
             <tr><td><code>video.upload</code></td><td>Enviar un video, como borrador, a la bandeja de entrada de TikTok del titular. Después la aplicación consulta el estado del envío para confirmar que llegó y no enviarlo dos veces. <strong>NovaMind Social no publica en TikTok:</strong> el titular abre la notificación en la app de TikTok, edita el video, elige la privacidad y decide si lo publica.</td></tr>
+            <tr><td><code>user.info.stats</code></td><td>Leer las cifras de la cuenta (seguidores, cuentas seguidas, me gusta y número de videos) para las estadísticas.</td></tr>
+            <tr><td><code>video.list</code></td><td>Leer los videos públicos de la cuenta (título, descripción, fecha, enlace y duración) y sus cifras (reproducciones, me gusta, comentarios y veces compartido) para las estadísticas.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>No se solicitan otros permisos de TikTok; en particular, no se solicita <code>video.publish</code> (publicación directa). La aplicación no lee la lista de videos, los seguidores, los mensajes, el correo ni el teléfono de la cuenta.</p>
+      <p>No se solicitan otros permisos de TikTok; en particular, no se solicita <code>video.publish</code> (publicación directa). La aplicación no lee quiénes son los seguidores, ni los mensajes, el correo o el teléfono de la cuenta.</p>
 
       <h2 id="tiktok-recibe-es">3. Información que se obtiene de TikTok</h2>
       <ul>
@@ -74,6 +77,7 @@
         <li><strong>Lista de permisos concedidos</strong> por el titular.</li>
         <li><strong>Identificador <code>open_id</code></strong> y <strong>nombre visible</strong> de la cuenta.</li>
         <li><strong>Datos de cada envío</strong>: el identificador de envío (<code>publish_id</code>) y su estado (por ejemplo, en proceso, entregado en la bandeja o fallido, con el motivo).</li>
+        <li><strong>Estadísticas</strong> de la cuenta y de sus videos públicos, descritas en el punto 2.</li>
       </ul>
 
       <h2 id="tiktok-envia-es">4. Información que se envía a TikTok</h2>
@@ -90,7 +94,7 @@
         <li>Los tokens se guardan <strong>cifrados con la protección de datos de Windows (DPAPI)</strong>, ligada al usuario de Windows. Solo esa cuenta de Windows, en ese equipo, puede descifrarlos. Las claves de la app de desarrollador (Client Key y Client Secret) se guardan igual.</li>
         <li>Los tokens <strong>no se guardan</strong> en la base de datos ni en el registro de actividad, y la interfaz de la aplicación no los recibe. Los mensajes de error se filtran para que no los contengan.</li>
         <li>El token de acceso se renueva automáticamente con el token de renovación, en los plazos que fija TikTok. Si la renovación vence o el titular retira el permiso, la cuenta aparece como «Acceso vencido» y hay que volver a conectarla.</li>
-        <li>Los tokens solo se usan para hacer lo que el titular pide: enviar sus videos a la bandeja de TikTok y consultar el estado del envío.</li>
+        <li>Los tokens solo se usan para hacer lo que el titular pide: enviar sus videos a la bandeja de TikTok, consultar el estado del envío y leer sus estadísticas.</li>
       </ul>
 
       <h2 id="local-es">6. Información que permanece en el equipo</h2>
@@ -99,16 +103,17 @@
         <li>Las publicaciones: textos, fechas programadas, cuentas de destino, intentos y resultados.</li>
         <li>Una copia de los archivos de la biblioteca (fotos y videos).</li>
         <li>Las cuentas registradas: red, nombre, <code>open_id</code>, nombre visible, permisos concedidos, estado y fechas de comprobación.</li>
-        <li>El registro de actividad. Al conectar una cuenta anota el <code>open_id</code> y los permisos concedidos, nunca los tokens.</li>
+        <li>Las estadísticas de las cuentas y de sus publicaciones, con su título o texto, fecha y enlace, en un histórico diario.</li>
+        <li>El registro de actividad. Al conectar una cuenta anota el identificador de la cuenta y los permisos concedidos, nunca los tokens.</li>
         <li>Los tokens y las claves de la app, cifrados como se explica en el punto 5.</li>
       </ul>
       <p>Estos datos no se suben a servidores de NovaMind: no existen. La aplicación no los borra automáticamente; permanecen en el equipo hasta que el propietario los elimina (punto 8).</p>
 
       <h2 id="terceros-es">7. Transmisión a terceros</h2>
       <ul>
-        <li>La información sale del equipo <strong>solo hacia las API oficiales de TikTok y de Meta</strong>, y solo para lo que el titular pide: conectar la cuenta, publicar y consultar el estado de lo publicado. Lo que recibe cada plataforma queda sujeto a su propia política de privacidad.</li>
+        <li>La información sale del equipo <strong>solo hacia las API oficiales de TikTok, de Meta y de Google (YouTube)</strong>, y solo para conectar la cuenta, publicar, consultar el estado de lo publicado y leer las estadísticas propias. Lo que recibe cada plataforma queda sujeto a su propia política de privacidad.</li>
         <li>NovaMind Social <strong>no</strong> vende, alquila ni comparte datos. Tampoco usa publicidad, herramientas de analítica ni servidores propios.</li>
-        <li>Para Facebook e Instagram, la aplicación usa el inicio de sesión de Meta y solicita: <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code> e <code>instagram_content_publish</code>. Solo si las Páginas pertenecen a un portafolio comercial pide también <code>business_management</code>. Los tokens de Meta se protegen igual que los de TikTok.</li>
+        <li>Para Facebook e Instagram, la aplicación usa el inicio de sesión de Meta y solicita: <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code> e <code>instagram_content_publish</code>, para publicar; y <code>pages_read_user_content</code>, <code>read_insights</code> e <code>instagram_manage_insights</code>, para leer las estadísticas de la Página, de la cuenta de Instagram y de sus publicaciones. De las reacciones y los comentarios solo se lee el total, no quién los hizo. Solo si las Páginas pertenecen a un portafolio comercial pide también <code>business_management</code>. Los tokens de Meta se protegen igual que los de TikTok.</li>
       </ul>
 
       <h2 id="eliminar-es">8. Desconectar la cuenta y eliminar los datos</h2>
@@ -132,7 +137,29 @@
         <li><strong>Cambios:</strong> cualquier cambio se publicará en esta página, con una nueva fecha de actualización.</li>
       </ul>
 
-      <h2 id="contacto-es">11. Contacto</h2>
+      <h2 id="youtube-es">11. YouTube y Google</h2>
+      <p>NovaMind Social usa los <strong>Servicios de API de YouTube</strong> (YouTube API Services) para subir videos al canal de su propietario. El uso de esos servicios está sujeto a las <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">Condiciones del Servicio de YouTube</a> y a la <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Política de Privacidad de Google</a>.</p>
+      <p>El titular inicia sesión y autoriza en la página oficial de Google, en su navegador (OAuth 2.0 con PKCE). La aplicación nunca recibe la contraseña. Solicita únicamente estos dos permisos:</p>
+      <div class="desplazable">
+        <table class="tabla">
+          <thead><tr><th>Permiso</th><th>Para qué se usa</th></tr></thead>
+          <tbody>
+            <tr><td><code>youtube.upload</code></td><td>Subir al canal los videos que el titular programa, como públicos o como privados, según elija.</td></tr>
+            <tr><td><code>youtube.readonly</code></td><td>Saber qué canal se conectó y comprobar el estado de los videos subidos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Qué se obtiene:</strong> los tokens de acceso y de renovación, los permisos concedidos, el identificador y el nombre del canal, y el identificador, el enlace y el estado de cada video subido.</li>
+        <li><strong>Qué se envía:</strong> el archivo de video, el título, la descripción, la categoría y la visibilidad (público o privado).</li>
+        <li><strong>Qué no se hace:</strong> la aplicación no borra videos, no lee comentarios ni mensajes, y no recoge estadísticas de YouTube.</li>
+        <li><strong>Dónde se guarda:</strong> solo en el equipo. Los tokens se cifran como se explica en el punto 5. Google devuelve la autorización a una dirección local del propio equipo (<code>http://127.0.0.1:47821/callback/youtube</code>).</li>
+        <li><strong>Con quién se comparte:</strong> con nadie. Los datos de Google no se venden, no se usan para publicidad y no se transfieren a terceros. Su uso cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos los requisitos de uso limitado.</li>
+        <li><strong>Cómo retirar el permiso:</strong> además de <em>Cuentas → Desconectar</em>, que borra los tokens del equipo, el acceso se retira en la <a href="https://security.google.com/settings/security/permissions" rel="noopener noreferrer">página de permisos de la cuenta de Google</a>.</li>
+        <li><strong>Cómo eliminar los datos:</strong> como se explica en el punto 8. Eliminar los datos de la aplicación no borra los videos de YouTube; esos se eliminan desde YouTube.</li>
+      </ul>
+
+      <h2 id="contacto-es">12. Contacto</h2>
       <p>Responsable: Jeffry Gutiérrez Valverde (persona física), Costa Rica.</p>
       <p>Correo de contacto para privacidad, soporte y solicitudes de eliminación de datos: <a href="mailto:jeffrygutierrezvalverde@gmail.com">jeffrygutierrezvalverde@gmail.com</a></p>
     </article>
@@ -141,9 +168,9 @@
     <article class="bloque" lang="en">
       <span class="sello">Legal document</span>
       <h1>Privacy Policy</h1>
-      <p class="tenue">Last updated: December 20, 2026</p>
+      <p class="tenue">Last updated: December 23, 2026</p>
 
-      <p>This policy explains what data <strong>NovaMind Social</strong> handles. NovaMind Social is the Windows desktop application that NovaMind uses to prepare, schedule and publish its content to TikTok, Facebook and Instagram. The policy also explains how that data is stored, protected and deleted. It applies to the application and to this website.</p>
+      <p>This policy explains what data <strong>NovaMind Social</strong> handles. NovaMind Social is the Windows desktop application that NovaMind uses to prepare, schedule and publish its content to TikTok, Facebook, Instagram and YouTube. The application is now called <strong>My Second Brain Social</strong>; it is the same application, and this policy uses its former name. The policy also explains how that data is stored, protected and deleted. It applies to the application and to this website.</p>
 
       <nav class="indice" aria-label="Contents">
         <ol>
@@ -157,6 +184,7 @@
           <li><a href="#eliminar-en">Disconnecting the account and deleting data</a></li>
           <li><a href="#sitio-en">This website</a></li>
           <li><a href="#otros-en">Children, security and changes</a></li>
+          <li><a href="#youtube-en">YouTube and Google</a></li>
           <li><a href="#contacto-en">Contact</a></li>
         </ol>
       </nav>
@@ -166,17 +194,19 @@
       <p>NovaMind Social is an internal tool. Its owner uses it to manage NovaMind's own accounts. It has no user sign-up and does not publish to third-party accounts.</p>
 
       <h2 id="tiktok-en">2. Data requested through TikTok Login Kit</h2>
-      <p>The TikTok account is connected with <strong>TikTok Login Kit for Desktop</strong> (OAuth 2.0 with PKCE). The account holder signs in and authorizes on TikTok's official page, in their browser. NovaMind Social never receives or stores the TikTok password. The application requests only these two scopes:</p>
+      <p>The TikTok account is connected with <strong>TikTok Login Kit for Desktop</strong> (OAuth 2.0 with PKCE). The account holder signs in and authorizes on TikTok's official page, in their browser. NovaMind Social never receives or stores the TikTok password. The application requests only these four scopes:</p>
       <div class="desplazable">
         <table class="tabla">
           <thead><tr><th>Scope</th><th>What it is used for</th></tr></thead>
           <tbody>
             <tr><td><code>user.info.basic</code></td><td>Read the account's identifier for the app (<code>open_id</code>) and its display name (<code>display_name</code>). This shows which account was connected and links it to the account registered in NovaMind Social.</td></tr>
             <tr><td><code>video.upload</code></td><td>Send a video, as a draft, to the account holder's TikTok inbox. The application then checks the upload's status to confirm it arrived and avoid sending it twice. <strong>NovaMind Social does not post to TikTok:</strong> the account holder opens the notification in the TikTok app, edits the video, chooses the privacy setting and decides whether to post it.</td></tr>
+            <tr><td><code>user.info.stats</code></td><td>Read the account's figures (followers, following, likes and number of videos) for statistics.</td></tr>
+            <tr><td><code>video.list</code></td><td>Read the account's public videos (title, description, date, link and duration) and their figures (views, likes, comments and shares) for statistics.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>No other TikTok scopes are requested; in particular, <code>video.publish</code> (direct posting) is not requested. The application does not read the account's video list, followers, messages, email or phone number.</p>
+      <p>No other TikTok scopes are requested; in particular, <code>video.publish</code> (direct posting) is not requested. The application does not read who the followers are, or the account's messages, email or phone number.</p>
 
       <h2 id="tiktok-recibe-en">3. Information obtained from TikTok</h2>
       <ul>
@@ -184,6 +214,7 @@
         <li>The <strong>list of scopes granted</strong> by the account holder.</li>
         <li>The account's <strong><code>open_id</code></strong> and <strong>display name</strong>.</li>
         <li><strong>Data about each upload</strong>: the upload identifier (<code>publish_id</code>) and its status (for example processing, delivered to the inbox or failed, with the reason).</li>
+        <li><strong>Statistics</strong> for the account and its public videos, described in section 2.</li>
       </ul>
 
       <h2 id="tiktok-envia-en">4. Information sent to TikTok</h2>
@@ -200,7 +231,7 @@
         <li>Tokens are stored <strong>encrypted with Windows Data Protection (DPAPI)</strong>, tied to the Windows user. Only that Windows account, on that computer, can decrypt them. The developer app keys (Client Key and Client Secret) are stored the same way.</li>
         <li>Tokens are <strong>not stored</strong> in the database or in the activity log, and the application's interface never receives them. Error messages are filtered so they do not contain them.</li>
         <li>The access token is renewed automatically with the refresh token, within the periods TikTok sets. If renewal expires or the account holder revokes access, the account shows as "Access expired" and must be connected again.</li>
-        <li>Tokens are used only to do what the account holder asks: send their videos to the TikTok inbox and check the upload status.</li>
+        <li>Tokens are used only to do what the account holder asks: send their videos to the TikTok inbox, check the upload status and read their statistics.</li>
       </ul>
 
       <h2 id="local-en">6. Information that stays on the computer</h2>
@@ -209,16 +240,17 @@
         <li>Posts: texts, scheduled dates, target accounts, attempts and results.</li>
         <li>A copy of the library files (photos and videos).</li>
         <li>Registered accounts: network, name, <code>open_id</code>, display name, granted scopes, status and check dates.</li>
-        <li>The activity log. When an account is connected, it records the <code>open_id</code> and the granted scopes, never the tokens.</li>
+        <li>Statistics for the accounts and their posts, with their title or text, date and link, in a daily history.</li>
+        <li>The activity log. When an account is connected, it records the account identifier and the granted scopes, never the tokens.</li>
         <li>The tokens and app keys, encrypted as described in section 5.</li>
       </ul>
       <p>This data is not uploaded to NovaMind servers: there are none. The application does not delete it automatically; it stays on the computer until the owner deletes it (section 8).</p>
 
       <h2 id="terceros-en">7. Transfers to third parties</h2>
       <ul>
-        <li>Information leaves the computer <strong>only to the official TikTok and Meta APIs</strong>, and only for what the account holder asks: connecting the account, publishing, and checking the status of what was published. What each platform receives is subject to its own privacy policy.</li>
+        <li>Information leaves the computer <strong>only to the official TikTok, Meta and Google (YouTube) APIs</strong>, and only to connect the account, publish, check the status of what was published and read the owner's own statistics. What each platform receives is subject to its own privacy policy.</li>
         <li>NovaMind Social does <strong>not</strong> sell, rent or share data. It does not use advertising, analytics tools or servers of its own.</li>
-        <li>For Facebook and Instagram, the application uses Meta login and requests: <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code> and <code>instagram_content_publish</code>. Only if the Pages belong to a business portfolio does it also request <code>business_management</code>. Meta tokens are protected the same way as TikTok tokens.</li>
+        <li>For Facebook and Instagram, the application uses Meta login and requests: <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code> and <code>instagram_content_publish</code>, to publish; and <code>pages_read_user_content</code>, <code>read_insights</code> and <code>instagram_manage_insights</code>, to read statistics for the Page, the Instagram account and their posts. For reactions and comments only the total is read, not who made them. Only if the Pages belong to a business portfolio does it also request <code>business_management</code>. Meta tokens are protected the same way as TikTok tokens.</li>
       </ul>
 
       <h2 id="eliminar-en">8. Disconnecting the account and deleting data</h2>
@@ -242,7 +274,29 @@
         <li><strong>Changes:</strong> any change will be published on this page with a new update date.</li>
       </ul>
 
-      <h2 id="contacto-en">11. Contact</h2>
+      <h2 id="youtube-en">11. YouTube and Google</h2>
+      <p>NovaMind Social uses <strong>YouTube API Services</strong> to upload videos to its owner's channel. Use of those services is subject to the <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+      <p>The account holder signs in and authorizes on Google's official page, in their browser (OAuth 2.0 with PKCE). The application never receives the password. It requests only these two scopes:</p>
+      <div class="desplazable">
+        <table class="tabla">
+          <thead><tr><th>Scope</th><th>What it is used for</th></tr></thead>
+          <tbody>
+            <tr><td><code>youtube.upload</code></td><td>Upload to the channel the videos the account holder schedules, as public or private, as they choose.</td></tr>
+            <tr><td><code>youtube.readonly</code></td><td>Identify which channel was connected and check the status of uploaded videos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>What is obtained:</strong> access and refresh tokens, the scopes granted, the channel's identifier and name, and the identifier, link and status of each uploaded video.</li>
+        <li><strong>What is sent:</strong> the video file, title, description, category and visibility (public or private).</li>
+        <li><strong>What it does not do:</strong> the application does not delete videos, does not read comments or messages, and does not collect YouTube statistics.</li>
+        <li><strong>Where it is stored:</strong> only on the computer. Tokens are encrypted as described in section 5. Google returns the authorization to a local address on the computer itself (<code>http://127.0.0.1:47821/callback/youtube</code>).</li>
+        <li><strong>Who it is shared with:</strong> no one. Google data is not sold, not used for advertising and not transferred to third parties. Its use complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+        <li><strong>How to revoke access:</strong> besides <em>Accounts → Disconnect</em>, which deletes the tokens from the computer, access is revoked on the <a href="https://security.google.com/settings/security/permissions" rel="noopener noreferrer">Google Account permissions page</a>.</li>
+        <li><strong>How to delete the data:</strong> as described in section 8. Deleting the application's data does not delete videos from YouTube; those are deleted from YouTube.</li>
+      </ul>
+
+      <h2 id="contacto-en">12. Contact</h2>
       <p>Responsible party: Jeffry Gutiérrez Valverde (individual), Costa Rica.</p>
       <p>Contact email for privacy, support and data deletion requests: <a href="mailto:jeffrygutierrezvalverde@gmail.com">jeffrygutierrezvalverde@gmail.com</a></p>
     </article>

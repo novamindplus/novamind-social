@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NovaMind Social: aplicación de escritorio para publicar en redes</title>
-<meta name="description" content="NovaMind Social es la herramienta interna de escritorio (Windows) con la que NovaMind prepara, programa y publica su contenido en Facebook, Instagram y TikTok. / NovaMind's internal Windows desktop tool to prepare, schedule and publish its content to Facebook, Instagram and TikTok.">
+<meta name="description" content="NovaMind Social es la herramienta interna de escritorio (Windows) con la que NovaMind prepara, programa y publica su contenido en Facebook, Instagram, TikTok y YouTube. / NovaMind's internal Windows desktop tool to prepare, schedule and publish its content to Facebook, Instagram, TikTok and YouTube.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/lang.js"></script>
@@ -31,7 +31,7 @@
     <div class="bloque" lang="es">
       <span class="sello">Herramienta interna · Windows · versión 0.1.0</span>
       <h1>NovaMind Social</h1>
-      <p class="entradilla">NovaMind Social es la aplicación de escritorio para Windows con la que NovaMind prepara, programa y publica su propio contenido en Facebook, Instagram y TikTok desde un solo lugar. Funciona en el equipo de su propietario, sin servidores propios en la nube.</p>
+      <p class="entradilla">NovaMind Social es la aplicación de escritorio para Windows con la que NovaMind prepara, programa y publica su propio contenido en Facebook, Instagram, TikTok y YouTube desde un solo lugar. Ahora se llama <strong>My Second Brain Social</strong>. Funciona en el equipo de su propietario, sin servidores propios en la nube.</p>
 
       <nav class="indice" aria-label="En esta página">
         <ol>
@@ -41,6 +41,7 @@
           <li><a href="#redes-es">Qué publica en cada red</a></li>
           <li><a href="#tiktok-es">Integración con TikTok</a></li>
           <li><a href="#meta-es">Integración con Facebook e Instagram</a></li>
+          <li><a href="#youtube-es">Integración con YouTube</a></li>
           <li><a href="#seguridad-es">Seguridad y privacidad</a></li>
           <li><a href="#requisitos-es">Requisitos</a></li>
           <li><a href="#preguntas-es">Preguntas frecuentes</a></li>
@@ -50,7 +51,7 @@
 
       <h2 id="que-es-es">Qué es y qué no es</h2>
       <div class="rejilla">
-        <div class="tarjeta"><h3>Es</h3><p>Una herramienta interna de NovaMind. Su propietario la usa en su equipo para administrar las cuentas propias de NovaMind en Facebook, Instagram y TikTok.</p></div>
+        <div class="tarjeta"><h3>Es</h3><p>Una herramienta interna de NovaMind. Su propietario la usa en su equipo para administrar las cuentas propias de NovaMind en Facebook, Instagram, TikTok y YouTube.</p></div>
         <div class="tarjeta"><h3>No es</h3><p>Una plataforma pública ni un servicio para clientes. No tiene registro de usuarios, no se vende y no publica en cuentas de terceros.</p></div>
       </div>
 
@@ -70,21 +71,21 @@
         <div class="tarjeta"><h3>Biblioteca</h3><p>Reúne fotos y videos en el equipo y evita duplicados mediante su huella SHA-256.</p></div>
         <div class="tarjeta"><h3>Editor</h3><p>Redacta y valida el texto, el número de archivos y los formatos según cada red.</p></div>
         <div class="tarjeta"><h3>Calendario y programación</h3><p>Muestra lo programado en una vista mensual; la fecha, la hora y los destinos se asignan en el editor.</p></div>
-        <div class="tarjeta"><h3>Tres modos de publicación</h3><p><strong>Directo</strong> (Facebook e Instagram): publica el motor. <strong>Asistido:</strong> avisa a la hora indicada para publicar a mano. <strong>Borrador</strong> (solo TikTok): envía el video a tu bandeja de TikTok, donde lo terminas tú.</p></div>
+        <div class="tarjeta"><h3>Tres modos de publicación</h3><p><strong>Directo</strong> (Facebook, Instagram y YouTube): publica el motor. <strong>Asistido:</strong> avisa a la hora indicada para publicar a mano. <strong>Borrador</strong> (TikTok y YouTube): envía el video a tu bandeja de TikTok, o lo sube como privado a YouTube, y lo terminas tú.</p></div>
         <div class="tarjeta"><h3>Motor seguro ante cortes</h3><p>Si la conexión se corta justo al publicar, no reenvía a ciegas: primero comprueba en la red si la publicación ya existe. Las que llevan más de 24 horas vencidas no se publican solas.</p></div>
         <div class="tarjeta"><h3>Arranque con Windows</h3><p>De forma opcional, el motor puede iniciarse sin ventana al encender el equipo, para no perder publicaciones programadas.</p></div>
         <div class="tarjeta"><h3>Historial y registro</h3><p>Guardan cada intento y cada acción con su resultado. Nunca guardan tokens ni claves.</p></div>
-        <div class="tarjeta"><h3>Estadísticas</h3><p>Resumen de la actividad de publicación, calculado con los datos guardados en el propio equipo.</p></div>
+        <div class="tarjeta"><h3>Estadísticas</h3><p>Resumen de la actividad de publicación y del rendimiento de las cuentas propias en Facebook, Instagram y TikTok. Se guarda en el propio equipo.</p></div>
       </div>
 
       <h2 id="redes-es">Qué publica en cada red</h2>
       <div class="desplazable">
         <table class="tabla">
-          <thead><tr><th>Contenido</th><th>Facebook (Página)</th><th>Instagram (profesional)</th><th>TikTok</th></tr></thead>
+          <thead><tr><th>Contenido</th><th>Facebook (Página)</th><th>Instagram (profesional)</th><th>TikTok</th><th>YouTube</th></tr></thead>
           <tbody>
-            <tr><td>Solo texto</td><td data-etiqueta="Facebook">Sí</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td></tr>
-            <tr><td>Imágenes</td><td data-etiqueta="Facebook">Sí, una o varias</td><td data-etiqueta="Instagram">En modo asistido</td><td data-etiqueta="TikTok">En modo asistido</td></tr>
-            <tr><td>Video</td><td data-etiqueta="Facebook">Sí, uno</td><td data-etiqueta="Instagram">Sí, uno (reel)</td><td data-etiqueta="TikTok">Uno, solo como borrador en tu bandeja de TikTok; lo publicas tú desde TikTok</td></tr>
+            <tr><td>Solo texto</td><td data-etiqueta="Facebook">Sí</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td><td data-etiqueta="YouTube">No</td></tr>
+            <tr><td>Imágenes</td><td data-etiqueta="Facebook">Sí, una o varias</td><td data-etiqueta="Instagram">En modo asistido</td><td data-etiqueta="TikTok">En modo asistido</td><td data-etiqueta="YouTube">No</td></tr>
+            <tr><td>Video</td><td data-etiqueta="Facebook">Sí, uno</td><td data-etiqueta="Instagram">Sí, uno (reel)</td><td data-etiqueta="TikTok">Uno, solo como borrador en tu bandeja de TikTok; lo publicas tú desde TikTok</td><td data-etiqueta="YouTube">Sí, uno (público o privado)</td></tr>
           </tbody>
         </table>
       </div>
@@ -92,10 +93,11 @@
       <h2 id="tiktok-es">Integración con TikTok</h2>
       <ul>
         <li><strong>TikTok Login Kit para escritorio</strong> (OAuth 2.0 con PKCE). La autorización se hace en la página oficial de TikTok; la aplicación nunca ve la contraseña.</li>
-        <li><strong>Permisos solicitados, solo dos:</strong>
+        <li><strong>Permisos solicitados, solo cuatro:</strong>
           <ul>
             <li><code>user.info.basic</code>: identificar la cuenta conectada.</li>
             <li><code>video.upload</code>: enviar un video como borrador a la bandeja de TikTok.</li>
+            <li><code>user.info.stats</code> y <code>video.list</code>: leer las estadísticas de la cuenta y de sus videos públicos.</li>
           </ul>
           El detalle está en la <a href="privacy.html#tiktok" data-interno>Política de Privacidad</a>.</li>
         <li><strong>Content Posting API, solo «Upload».</strong> El video se sube por partes desde el equipo a la bandeja de entrada de TikTok. La aplicación confirma la entrega con el estado del envío.</li>
@@ -105,12 +107,15 @@
       <h2 id="meta-es">Integración con Facebook e Instagram</h2>
       <p>Usa el inicio de sesión de Meta (OAuth) y la Graph API para publicar en una Página de Facebook y en la cuenta profesional de Instagram vinculada a ella. Desde Cuentas, la aplicación puede comprobar, sin publicar nada, que cada cuenta sigue conectada y conserva sus permisos.</p>
 
+      <h2 id="youtube-es">Integración con YouTube</h2>
+      <p>Usa los Servicios de API de YouTube para subir un video por publicación al canal del propietario, como público o privado. La autorización se hace en la página oficial de Google. El detalle está en la <a href="privacy.html#youtube-es" data-interno>Política de Privacidad</a>.</p>
+
       <h2 id="seguridad-es">Seguridad y privacidad</h2>
       <ul>
         <li><strong>Sin contraseñas:</strong> toda conexión se hace por OAuth, en la página oficial de cada red.</li>
         <li><strong>Tokens cifrados:</strong> se cifran con la protección de datos de Windows (DPAPI), ligada al usuario de Windows. No se guardan en la base de datos ni en el registro de actividad.</li>
         <li><strong>Solo en el equipo:</strong> la interfaz la sirve un servidor local que solo escucha en <code>127.0.0.1</code> y exige un código aleatorio nuevo en cada arranque.</li>
-        <li><strong>Sin terceros:</strong> la información solo se envía a las API oficiales de TikTok y de Meta. No hay publicidad, analítica ni venta de datos.</li>
+        <li><strong>Sin terceros:</strong> la información solo se envía a las API oficiales de TikTok, de Meta y de Google (YouTube). No hay publicidad, analítica ni venta de datos.</li>
         <li><strong>Desconexión:</strong> cada cuenta se desconecta desde la aplicación, lo que borra su token del equipo, y desde la configuración de la propia red.</li>
       </ul>
       <p>Detalles completos: <a href="privacy.html" data-interno>Política de Privacidad</a> y <a href="terms.html" data-interno>Términos de Servicio</a>.</p>
@@ -118,15 +123,15 @@
       <h2 id="requisitos-es">Requisitos</h2>
       <ul>
         <li>Un equipo con Windows (la aplicación se usa en Windows 11), encendido y con Internet a la hora de publicar.</li>
-        <li>Para Facebook: una Página de la que se sea administrador. Para Instagram: una cuenta profesional vinculada a esa Página. Para TikTok: la cuenta de TikTok.</li>
-        <li>Una app de desarrollador propia en Meta y otra en TikTok, cuyas claves se guardan cifradas en el equipo.</li>
+        <li>Para Facebook: una Página de la que se sea administrador. Para Instagram: una cuenta profesional vinculada a esa Página. Para TikTok: la cuenta de TikTok. Para YouTube: un canal propio.</li>
+        <li>Una app de desarrollador propia en Meta, otra en TikTok y otra en Google, cuyas claves se guardan cifradas en el equipo.</li>
       </ul>
 
       <h2 id="preguntas-es">Preguntas frecuentes</h2>
       <h3>¿Puedo usarla para mis clientes o para otras cuentas?</h3>
       <p>No. Es una herramienta interna para las cuentas propias de NovaMind.</p>
       <h3>¿NovaMind Social guarda mi contraseña de TikTok?</h3>
-      <p>No. La autorización se hace en la página de TikTok, y la aplicación solo recibe un acceso limitado a los dos permisos indicados.</p>
+      <p>No. La autorización se hace en la página de TikTok, y la aplicación solo recibe un acceso limitado a los cuatro permisos indicados.</p>
       <h3>¿Dónde están mis datos?</h3>
       <p>En el equipo donde está instalada la aplicación. NovaMind no tiene servidores que los reciban.</p>
       <h3>¿Cómo desconecto TikTok y borro los datos?</h3>
@@ -141,7 +146,7 @@
     <div class="bloque" lang="en">
       <span class="sello">Internal tool · Windows · version 0.1.0</span>
       <h1>NovaMind Social</h1>
-      <p class="entradilla">NovaMind Social is the Windows desktop application that NovaMind uses to prepare, schedule and publish its own content to Facebook, Instagram and TikTok from one place. It runs on its owner's computer, with no cloud servers of its own.</p>
+      <p class="entradilla">NovaMind Social is the Windows desktop application that NovaMind uses to prepare, schedule and publish its own content to Facebook, Instagram, TikTok and YouTube from one place. It is now called <strong>My Second Brain Social</strong>. It runs on its owner's computer, with no cloud servers of its own.</p>
 
       <nav class="indice" aria-label="On this page">
         <ol>
@@ -151,6 +156,7 @@
           <li><a href="#redes-en">What it publishes on each network</a></li>
           <li><a href="#tiktok-en">TikTok integration</a></li>
           <li><a href="#meta-en">Facebook and Instagram integration</a></li>
+          <li><a href="#youtube-en">YouTube integration</a></li>
           <li><a href="#seguridad-en">Security and privacy</a></li>
           <li><a href="#requisitos-en">Requirements</a></li>
           <li><a href="#preguntas-en">Frequently asked questions</a></li>
@@ -160,7 +166,7 @@
 
       <h2 id="que-es-en">What it is and what it is not</h2>
       <div class="rejilla">
-        <div class="tarjeta"><h3>It is</h3><p>An internal NovaMind tool. Its owner uses it on their computer to manage NovaMind's own Facebook, Instagram and TikTok accounts.</p></div>
+        <div class="tarjeta"><h3>It is</h3><p>An internal NovaMind tool. Its owner uses it on their computer to manage NovaMind's own Facebook, Instagram, TikTok and YouTube accounts.</p></div>
         <div class="tarjeta"><h3>It is not</h3><p>A public platform or a service for clients. It has no user sign-up, is not sold, and does not publish to third-party accounts.</p></div>
       </div>
 
@@ -180,21 +186,21 @@
         <div class="tarjeta"><h3>Library</h3><p>Keeps photos and videos on the computer and avoids duplicates using their SHA-256 fingerprint.</p></div>
         <div class="tarjeta"><h3>Editor</h3><p>Drafts and validates text, number of files and formats for each network.</p></div>
         <div class="tarjeta"><h3>Calendar and scheduling</h3><p>Shows what is scheduled in a monthly view; the date, time and targets are set in the editor.</p></div>
-        <div class="tarjeta"><h3>Three publishing modes</h3><p><strong>Direct</strong> (Facebook and Instagram): the engine publishes. <strong>Assisted:</strong> a reminder at the set time to publish by hand. <strong>Draft</strong> (TikTok only): sends the video to your TikTok inbox, where you finish it.</p></div>
+        <div class="tarjeta"><h3>Three publishing modes</h3><p><strong>Direct</strong> (Facebook, Instagram and YouTube): the engine publishes. <strong>Assisted:</strong> a reminder at the set time to publish by hand. <strong>Draft</strong> (TikTok and YouTube): sends the video to your TikTok inbox, or uploads it to YouTube as private, and you finish it.</p></div>
         <div class="tarjeta"><h3>Engine that survives drops</h3><p>If the connection drops right while publishing, it does not blindly resend: it first checks with the network whether the post already exists. Posts more than 24 hours overdue are not published automatically.</p></div>
         <div class="tarjeta"><h3>Start with Windows</h3><p>Optionally, the engine can start without a window when the computer is turned on, so scheduled posts are not missed.</p></div>
         <div class="tarjeta"><h3>History and log</h3><p>Record every attempt and action with its result. They never store tokens or keys.</p></div>
-        <div class="tarjeta"><h3>Statistics</h3><p>A summary of publishing activity, calculated from the data stored on the computer itself.</p></div>
+        <div class="tarjeta"><h3>Statistics</h3><p>A summary of publishing activity and of how the owner's Facebook, Instagram and TikTok accounts perform. It is stored on the computer itself.</p></div>
       </div>
 
       <h2 id="redes-en">What it publishes on each network</h2>
       <div class="desplazable">
         <table class="tabla">
-          <thead><tr><th>Content</th><th>Facebook (Page)</th><th>Instagram (professional)</th><th>TikTok</th></tr></thead>
+          <thead><tr><th>Content</th><th>Facebook (Page)</th><th>Instagram (professional)</th><th>TikTok</th><th>YouTube</th></tr></thead>
           <tbody>
-            <tr><td>Text only</td><td data-etiqueta="Facebook">Yes</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td></tr>
-            <tr><td>Images</td><td data-etiqueta="Facebook">Yes, one or more</td><td data-etiqueta="Instagram">Assisted mode</td><td data-etiqueta="TikTok">Assisted mode</td></tr>
-            <tr><td>Video</td><td data-etiqueta="Facebook">Yes, one</td><td data-etiqueta="Instagram">Yes, one (reel)</td><td data-etiqueta="TikTok">One, only as a draft in your TikTok inbox; you post it from TikTok</td></tr>
+            <tr><td>Text only</td><td data-etiqueta="Facebook">Yes</td><td data-etiqueta="Instagram">No</td><td data-etiqueta="TikTok">No</td><td data-etiqueta="YouTube">No</td></tr>
+            <tr><td>Images</td><td data-etiqueta="Facebook">Yes, one or more</td><td data-etiqueta="Instagram">Assisted mode</td><td data-etiqueta="TikTok">Assisted mode</td><td data-etiqueta="YouTube">No</td></tr>
+            <tr><td>Video</td><td data-etiqueta="Facebook">Yes, one</td><td data-etiqueta="Instagram">Yes, one (reel)</td><td data-etiqueta="TikTok">One, only as a draft in your TikTok inbox; you post it from TikTok</td><td data-etiqueta="YouTube">Yes, one (public or private)</td></tr>
           </tbody>
         </table>
       </div>
@@ -202,10 +208,11 @@
       <h2 id="tiktok-en">TikTok integration</h2>
       <ul>
         <li><strong>TikTok Login Kit for Desktop</strong> (OAuth 2.0 with PKCE). Authorization happens on TikTok's official page; the application never sees the password.</li>
-        <li><strong>Scopes requested, only two:</strong>
+        <li><strong>Scopes requested, only four:</strong>
           <ul>
             <li><code>user.info.basic</code>: identify the connected account.</li>
             <li><code>video.upload</code>: send a video as a draft to the TikTok inbox.</li>
+            <li><code>user.info.stats</code> and <code>video.list</code>: read statistics for the account and its public videos.</li>
           </ul>
           Details are in the <a href="privacy.html#tiktok-en" data-interno>Privacy Policy</a>.</li>
         <li><strong>Content Posting API, "Upload" only.</strong> The video is uploaded in chunks from the computer to the TikTok inbox. The application confirms delivery with the upload status.</li>
@@ -215,12 +222,15 @@
       <h2 id="meta-en">Facebook and Instagram integration</h2>
       <p>It uses Meta login (OAuth) and the Graph API to publish to a Facebook Page and to the Instagram professional account linked to it. From Accounts, the application can check, without publishing anything, that each account is still connected and keeps its permissions.</p>
 
+      <h2 id="youtube-en">YouTube integration</h2>
+      <p>It uses YouTube API Services to upload one video per post to the owner's channel, as public or private. Authorization happens on Google's official page. Details are in the <a href="privacy.html?lang=en#youtube-en" data-interno>Privacy Policy</a>.</p>
+
       <h2 id="seguridad-en">Security and privacy</h2>
       <ul>
         <li><strong>No passwords:</strong> every connection goes through OAuth, on each network's official page.</li>
         <li><strong>Encrypted tokens:</strong> they are encrypted with Windows Data Protection (DPAPI), tied to the Windows user. They are not stored in the database or in the activity log.</li>
         <li><strong>On the computer only:</strong> the interface is served by a local server that listens only on <code>127.0.0.1</code> and requires a new random code each time it starts.</li>
-        <li><strong>No third parties:</strong> information is sent only to the official TikTok and Meta APIs. There is no advertising, no analytics and no sale of data.</li>
+        <li><strong>No third parties:</strong> information is sent only to the official TikTok, Meta and Google (YouTube) APIs. There is no advertising, no analytics and no sale of data.</li>
         <li><strong>Disconnecting:</strong> each account is disconnected from the application, which deletes its token from the computer, and from the network's own settings.</li>
       </ul>
       <p>Full details: <a href="privacy.html?lang=en" data-interno>Privacy Policy</a> and <a href="terms.html?lang=en" data-interno>Terms of Service</a>.</p>
@@ -228,15 +238,15 @@
       <h2 id="requisitos-en">Requirements</h2>
       <ul>
         <li>A Windows computer (the application is used on Windows 11), on and connected to the Internet at publishing time.</li>
-        <li>For Facebook: a Page you administer. For Instagram: a professional account linked to that Page. For TikTok: the TikTok account.</li>
-        <li>Your own developer app on Meta and another on TikTok, whose keys are stored encrypted on the computer.</li>
+        <li>For Facebook: a Page you administer. For Instagram: a professional account linked to that Page. For TikTok: the TikTok account. For YouTube: your own channel.</li>
+        <li>Your own developer app on Meta, another on TikTok and another on Google, whose keys are stored encrypted on the computer.</li>
       </ul>
 
       <h2 id="preguntas-en">Frequently asked questions</h2>
       <h3>Can I use it for my clients or other accounts?</h3>
       <p>No. It is an internal tool for NovaMind's own accounts.</p>
       <h3>Does NovaMind Social store my TikTok password?</h3>
-      <p>No. Authorization happens on TikTok's page, and the application only receives limited access to the two scopes listed.</p>
+      <p>No. Authorization happens on TikTok's page, and the application only receives limited access to the four scopes listed.</p>
       <h3>Where is my data?</h3>
       <p>On the computer where the application is installed. NovaMind has no servers that receive it.</p>
       <h3>How do I disconnect TikTok and delete my data?</h3>
