@@ -48,6 +48,7 @@
           <li><a href="#sitio-es">Este sitio web</a></li>
           <li><a href="#otros-es">Menores, seguridad y cambios</a></li>
           <li><a href="#youtube-es">YouTube y Google</a></li>
+          <li><a href="#threads-es">Threads</a></li>
           <li><a href="#contacto-es">Contacto</a></li>
         </ol>
       </nav>
@@ -159,7 +160,17 @@
         <li><strong>Cómo eliminar los datos:</strong> como se explica en el punto 8. Eliminar los datos de la aplicación no borra los videos de YouTube; esos se eliminan desde YouTube.</li>
       </ul>
 
-      <h2 id="contacto-es">12. Contacto</h2>
+      <h2 id="threads-es">12. Threads</h2>
+      <p>NovaMind Social usa la API oficial de Threads (Meta) para publicar en el perfil de su propietario.</p>
+      <ul>
+        <li><strong>Permisos solicitados, solo dos:</strong> <code>threads_basic</code>, para identificar el perfil conectado y comprobar lo publicado, y <code>threads_content_publish</code>, para publicar lo que el titular programa.</li>
+        <li><strong>Qué se envía:</strong> el texto y las fotos o videos de la publicación. Como Threads solo toma archivos de una dirección pública, se suben antes, sin publicar, a la Página de Facebook del propietario. Meta elimina esas fotos a las 24 horas; la aplicación elimina el video sin publicar cuando Threads termina de procesarlo.</li>
+        <li><strong>Retorno de la autorización:</strong> Threads vuelve a la página <code>threads.html</code> de este sitio, que reenvía el código de un solo uso a la aplicación en el mismo equipo. La página no lo guarda. Al cargarla, ese código forma parte de la dirección que recibe GitHub Pages, y no sirve sin la clave de la aplicación, que solo está en el equipo.</li>
+        <li><strong>Dónde se guarda:</strong> solo en el equipo, con los tokens cifrados como se explica en el punto 5. No se comparte con nadie más.</li>
+        <li><strong>Cómo retirar el permiso y eliminar los datos:</strong> <em>Cuentas → Desconectar</em> borra el token del equipo; el permiso se retira en la configuración de la cuenta de Threads, en los permisos de sitios web. El resto, como se explica en el punto 8. Eliminar los datos de la aplicación no borra lo publicado en Threads.</li>
+      </ul>
+
+      <h2 id="contacto-es">13. Contacto</h2>
       <p>Responsable: Jeffry Gutiérrez Valverde (persona física), Costa Rica.</p>
       <p>Correo de contacto para privacidad, soporte y solicitudes de eliminación de datos: <a href="mailto:jeffrygutierrezvalverde@gmail.com">jeffrygutierrezvalverde@gmail.com</a></p>
     </article>
@@ -185,6 +196,7 @@
           <li><a href="#sitio-en">This website</a></li>
           <li><a href="#otros-en">Children, security and changes</a></li>
           <li><a href="#youtube-en">YouTube and Google</a></li>
+          <li><a href="#threads-en">Threads</a></li>
           <li><a href="#contacto-en">Contact</a></li>
         </ol>
       </nav>
@@ -296,7 +308,17 @@
         <li><strong>How to delete the data:</strong> as described in section 8. Deleting the application's data does not delete videos from YouTube; those are deleted from YouTube.</li>
       </ul>
 
-      <h2 id="contacto-en">12. Contact</h2>
+      <h2 id="threads-en">12. Threads</h2>
+      <p>NovaMind Social uses the official Threads API (Meta) to publish to its owner's profile.</p>
+      <ul>
+        <li><strong>Permissions requested, only two:</strong> <code>threads_basic</code>, to identify the connected profile and check what was published, and <code>threads_content_publish</code>, to publish what the account holder schedules.</li>
+        <li><strong>What is sent:</strong> the text and the photos or videos of the post. Because Threads only takes files from a public address, they are first uploaded, unpublished, to the owner's Facebook Page. Meta deletes those photos after 24 hours; the application deletes the unpublished video once Threads has finished processing it.</li>
+        <li><strong>Return of the authorization:</strong> Threads returns to this site's <code>threads.html</code> page, which forwards the single-use code to the application on the same computer. The page does not store it. When it loads, that code is part of the address received by GitHub Pages, and it is useless without the application's key, which is only on the computer.</li>
+        <li><strong>Where it is stored:</strong> only on the computer, with tokens encrypted as described in section 5. It is not shared with anyone else.</li>
+        <li><strong>How to revoke access and delete the data:</strong> <em>Accounts → Disconnect</em> deletes the token from the computer; access is revoked in the Threads account settings, under website permissions. Everything else is described in section 8. Deleting the application's data does not delete what was published on Threads.</li>
+      </ul>
+
+      <h2 id="contacto-en">13. Contact</h2>
       <p>Responsible party: Jeffry Gutiérrez Valverde (individual), Costa Rica.</p>
       <p>Contact email for privacy, support and data deletion requests: <a href="mailto:jeffrygutierrezvalverde@gmail.com">jeffrygutierrezvalverde@gmail.com</a></p>
     </article>
